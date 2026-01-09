@@ -1,0 +1,281 @@
+# Project information
+site_name: AlgoTrading Documentation
+site_url: https://yourusername.github.io/AlgoTrading-Docs/
+site_description: Documentation for AlgoTrading - Algorithmic Trading Platform for Indian Retail Traders
+site_author: AlgoTrading Team
+copyright: Copyright &copy; 2024-2025 AlgoTrading
+
+# Repository
+repo_name: AlgoTrading
+repo_url: https://github.com/yourusername/AlgoTrading
+edit_uri: https://github.com/yourusername/AlgoTrading-Docs/edit/main/docs/
+
+# Theme configuration
+theme:
+  name: material
+  custom_dir: overrides
+  language: en
+  features:
+    - announce.dismiss
+    - content.action.edit
+    - content.action.view
+    - content.code.annotate
+    - content.code.copy
+    - content.code.select
+    - content.tabs.link
+    - content.tooltips
+    - header.autohide
+    - navigation.expand
+    - navigation.footer
+    - navigation.indexes
+    - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.instant.progress
+    - navigation.path
+    - navigation.sections
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - search.share
+    - search.suggest
+    - toc.follow
+  palette:
+    # Light mode
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    # Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Roboto
+    code: Roboto Mono
+  icon:
+    repo: fontawesome/brands/github
+    admonition:
+      note: octicons/tag-16
+      abstract: octicons/checklist-16
+      info: octicons/info-16
+      tip: octicons/squirrel-16
+      success: octicons/check-16
+      question: octicons/question-16
+      warning: octicons/alert-16
+      failure: octicons/x-circle-16
+      danger: octicons/zap-16
+      bug: octicons/bug-16
+      example: octicons/beaker-16
+      quote: octicons/quote-16
+
+# Plugins
+plugins:
+  - search:
+      separator: '[\s\u200b\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])'
+  - minify:
+      minify_html: true
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: timeago
+
+# Markdown extensions
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink:
+      normalize_issue_symbols: true
+      repo_url_shorthand: true
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+      combine_header_slug: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+
+# Page navigation
+nav:
+  - Home: index.md
+  - Getting Started:
+    - getting-started/index.md
+    - Installation: getting-started/installation.md
+    - Quick Start: getting-started/quickstart.md
+    - Configuration: getting-started/configuration.md
+    - Docker Setup: getting-started/docker-setup.md
+  - User Guide:
+    - user-guide/index.md
+    - Account:
+      - Registration: user-guide/account/registration.md
+      - Authentication: user-guide/account/authentication.md
+      - Profile: user-guide/account/profile.md
+    - Broker Connection:
+      - user-guide/broker-connection/index.md
+      - Fyers Setup: user-guide/broker-connection/fyers.md
+      - Troubleshooting: user-guide/broker-connection/troubleshooting.md
+    - Strategies:
+      - user-guide/strategies/index.md
+      - Browsing Strategies: user-guide/strategies/browsing.md
+      - Subscribing: user-guide/strategies/subscribing.md
+      - Configuring: user-guide/strategies/configuring.md
+      - Running Strategies: user-guide/strategies/running.md
+      - Monitoring: user-guide/strategies/monitoring.md
+    - Backtesting:
+      - user-guide/backtesting/index.md
+      - Running a Backtest: user-guide/backtesting/running-backtest.md
+      - Understanding Results: user-guide/backtesting/understanding-results.md
+      - Parameter Optimization: user-guide/backtesting/optimization.md
+      - From Backtest to Live: user-guide/backtesting/from-backtest-to-live.md
+    - Portfolio:
+      - user-guide/portfolio/index.md
+      - Positions: user-guide/portfolio/positions.md
+      - Orders: user-guide/portfolio/orders.md
+      - Trades: user-guide/portfolio/trades.md
+      - P&L Tracking: user-guide/portfolio/pnl.md
+    - Risk Management:
+      - user-guide/risk-management/index.md
+      - Drawdown Limits: user-guide/risk-management/drawdown-limits.md
+      - Daily Loss Limits: user-guide/risk-management/daily-loss-limits.md
+      - Position Limits: user-guide/risk-management/position-limits.md
+      - Stop Loss: user-guide/risk-management/stop-loss.md
+    - Reports:
+      - user-guide/reports/index.md
+      - Performance Reports: user-guide/reports/performance-reports.md
+      - Exporting Data: user-guide/reports/exporting.md
+    - Notifications:
+      - user-guide/notifications/index.md
+      - Alerts: user-guide/notifications/alerts.md
+    - Paper Trading: user-guide/paper-trading.md
+  - Developer Guide:
+    - developer-guide/index.md
+    - Architecture:
+      - developer-guide/architecture/index.md
+      - Backend: developer-guide/architecture/backend.md
+      - Frontend: developer-guide/architecture/frontend.md
+      - Database: developer-guide/architecture/database.md
+      - Real-time: developer-guide/architecture/real-time.md
+    - Development Setup:
+      - developer-guide/setup/index.md
+      - Backend Setup: developer-guide/setup/backend-setup.md
+      - Frontend Setup: developer-guide/setup/frontend-setup.md
+      - Database Setup: developer-guide/setup/database-setup.md
+      - Environment Variables: developer-guide/setup/environment-vars.md
+    - Strategy Development:
+      - developer-guide/strategies/index.md
+      - BaseStrategy API: developer-guide/strategies/base-strategy.md
+      - Creating a Strategy: developer-guide/strategies/creating-strategy.md
+      - Configurable Parameters: developer-guide/strategies/configurable-params.md
+      - Lifecycle Methods: developer-guide/strategies/lifecycle-methods.md
+      - Working with Market Data: developer-guide/strategies/market-data.md
+      - Generating Orders: developer-guide/strategies/generating-orders.md
+      - State Management: developer-guide/strategies/state-management.md
+      - Testing Strategies: developer-guide/strategies/testing-strategies.md
+      - Examples:
+        - SMA Crossover: developer-guide/strategies/examples/sma-crossover.md
+        - SMA RSI Crossover: developer-guide/strategies/examples/sma-rsi-crossover.md
+    - Broker Plugins:
+      - developer-guide/brokers/index.md
+      - BaseBroker API: developer-guide/brokers/base-broker.md
+      - Creating a Plugin: developer-guide/brokers/creating-plugin.md
+      - plugin.json Spec: developer-guide/brokers/plugin-json.md
+      - OAuth Flow: developer-guide/brokers/oauth-flow.md
+      - Market Data: developer-guide/brokers/market-data.md
+      - Order Execution: developer-guide/brokers/order-execution.md
+    - Execution Engine:
+      - developer-guide/execution-engine/index.md
+      - Engine: developer-guide/execution-engine/engine.md
+      - Strategy Runner: developer-guide/execution-engine/strategy-runner.md
+      - Risk Manager: developer-guide/execution-engine/risk-manager.md
+      - Kill Switch: developer-guide/execution-engine/kill-switch.md
+    - Backtest Engine:
+      - developer-guide/backtest/index.md
+      - Engine: developer-guide/backtest/engine.md
+      - Simulator: developer-guide/backtest/simulator.md
+      - Metrics: developer-guide/backtest/metrics.md
+      - Optimizer: developer-guide/backtest/optimizer.md
+    - Testing:
+      - developer-guide/testing/index.md
+      - Unit Tests: developer-guide/testing/unit-tests.md
+      - Integration Tests: developer-guide/testing/integration-tests.md
+      - Coverage: developer-guide/testing/test-coverage.md
+    - Contributing:
+      - developer-guide/contributing/index.md
+      - Code Style: developer-guide/contributing/code-style.md
+      - Pull Requests: developer-guide/contributing/pull-requests.md
+      - Commit Conventions: developer-guide/contributing/commit-conventions.md
+  - API Reference:
+    - api-reference/index.md
+    - Authentication: api-reference/authentication.md
+    - Strategies: api-reference/strategies.md
+    - Portfolio: api-reference/portfolio.md
+    - Broker: api-reference/broker.md
+    - Backtest: api-reference/backtest.md
+    - Optimization: api-reference/optimization.md
+    - Market: api-reference/market.md
+    - Reports: api-reference/reports.md
+    - Notifications: api-reference/notifications.md
+    - Admin: api-reference/admin.md
+    - WebSocket: api-reference/websocket.md
+    - Error Codes: api-reference/errors.md
+  - Concepts:
+    - concepts/index.md
+    - Trading Strategies: concepts/trading-strategies.md
+    - Risk Management: concepts/risk-management.md
+    - Backtesting: concepts/backtesting.md
+    - Performance Metrics: concepts/performance-metrics.md
+    - Indian Markets: concepts/indian-markets.md
+  - FAQ: faq.md
+  - Troubleshooting: troubleshooting.md
+  - Changelog: changelog.md
+  - Glossary: glossary.md
+
+# Extra configuration
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/yourusername/AlgoTrading
+  generator: false
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra_javascript:
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
